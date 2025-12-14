@@ -1,0 +1,202 @@
+<html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Hoş Geldin 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#1a2f4f,#050b1a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Georgia", serif;
+  overflow:hidden;
+}
+
+.scene{ position:relative; }
+
+/* PNG AĞAÇ */
+.tree-wrapper{
+  position:relative;
+}
+
+.tree-img{
+  width:360px;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));
+}
+
+.star{
+  position:absolute;
+  top:-60px;
+  left:-26px;
+  font-size:52px;
+  color:gold;
+  text-shadow:0 0 25px gold;
+}
+
+/* ZARF BUTON */
+.envelope{
+  position:absolute;
+  left:-220px;
+  top:140px;
+  width:90px;
+  height:60px;
+  cursor:pointer;
+  animation:blink 2s infinite;
+}
+
+@keyframes blink{
+  0%{background:#c62828}
+  50%{background:#ffffff}
+  100%{background:#c62828}
+}
+
+.envelope::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:inherit;
+  clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);
+}
+
+.envelope::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.1);
+  clip-path:polygon(0 0,50% 45%,100% 0);
+}
+
+/* POPUP MEKTUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+.letter{
+  background:#fbf7ef;
+  width:420px;
+  padding:40px 35px 60px;
+  border-radius:6px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+  font-size:20px;
+  line-height:1.6;
+  color:#2a2a2a;
+  position:relative;
+  animation:open .4s ease;
+}
+
+@keyframes open{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.signature{
+  position:absolute;
+  right:25px;
+  bottom:20px;
+  font-size:16px;
+  font-style:italic;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:14px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* KAR – BEYAZ */
+.snow{
+  position:fixed;
+  top:-10px;
+  color:#ffffff;
+  animation:fall linear infinite;
+}
+@keyframes fall{ to{transform:translateY(110vh)} }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <!-- GERÇEKÇİ PNG AĞAÇ -->
+  <div class="tree-wrapper">
+    <img src="https://i.imgur.com/AhNID0v.png" alt="Yılbaşı Ağacı" class="tree-img">
+
+    <!-- ZARF -->
+    <div class="envelope" onclick="openLetter()" title="Notunuzu okumak için tıklayın"></div>
+  </div>
+</div>
+    <div class="envelope" onclick="openLetter()" title="Notunuzu okumak için tıklayın"></div>
+  </div>
+</div>
+
+<div class="popup" id="popup" onclick="closeLetter()">
+  <div class="letter" onclick="event.stopPropagation()">
+    <div class="close" onclick="closeLetter()">✕</div>
+    <div id="note"></div>
+    <div class="signature">Semih Tırnova</div>
+  </div>
+</div>
+
+<script>
+const notes=[
+  "Yeni yılın sana sağlık, huzur ve içini ferahlatan güzel sürprizler getirmesini diliyorum.",
+  "2026’da daha çok gülümsediğin, kendine daha çok vakit ayırdığın bir yıl olsun. Yeni yılın kutlu olsun.",
+  "Geçen yıl ne yaşanmış olursa olsun, yeni yılın sana umutla başlasın. Her şey gönlünce olsun.",
+  "Yeni yılda hayatının biraz daha yavaşladığı, kendini daha iyi hissettiğin anlar çoğalsın. Mutlu yıllar.",
+  "2026’nın sana huzur, sevdiklerinle güzel anlar ve beklenmedik mutluluklar getirmesini dilerim.",
+  "Yeni bir yıl, yeni bir başlangıç… Umarım bu yıl senin için daha aydınlık ve daha keyifli geçer.",
+  "2026’da kendinle barışık, hayallerine biraz daha yakın olduğun bir yıl diliyorum. Mutlu yıllar.",
+  "Yeni yılda küçük mutlulukların büyüdüğü, zor günlerin hafiflediği bir yıl olsun.",
+  "2026, sana iyi gelen insanlarla ve güzel anılarla dolu bir yıl olsun. Yeni yılın kutlu olsun.",
+  "Yeni bir yıla girerken, sana sadece güzel şeylerin eşlik etmesini diliyorum.",
+  "2026’da yüzünü güldüren anlar, içini ısıtan haberler eksik olmasın.",
+  "Yeni yıl, sana beklediğinden daha fazlasını getirsin. Sağlıkla ve mutlulukla…",
+  "2026’da hayatın biraz daha sade, biraz daha huzurlu olsun. Mutlu yıllar.",
+  "Yeni yılda kendine daha çok inandığın, daha cesur olduğun bir yıl diliyorum.",
+  "2026’nın sana umut, sabır ve güzel başlangıçlar getirmesini temenni ederim.",
+  "Yeni yılda her şey yolunda gitmese bile, sen hep güçlü kal. Mutlu yıllar.",
+  "2026’da gönlünden geçenlerin bir bir gerçekleştiği bir yıl olsun.",
+  "Yeni yıl, sana iyi hissettiren küçük detaylarla dolu olsun.",
+  "2026’da hem kalbin hem yolun açık olsun. Yeni yılın kutlu olsun.",
+  "Yeni bir yıl, yeni fırsatlar demek… Umarım bu yıl sana güzel kapılar açar.",
+  "2026’da sevdiklerinle daha çok güldüğün, daha az yorulduğun bir yıl olsun.",
+  "Yeni yılda geçmişi geride bırakıp, umutla ileri bakmanı diliyorum.",
+  "2026’nın sana sakinlik, mutluluk ve güzel haberler getirmesini dilerim.",
+  "Yeni yıl, hayatına beklenmedik ama güzel dokunuşlar yapsın.",
+  "2026’da her şey biraz daha senin istediğin gibi olsun. Mutlu yıllar."
+];
+
+function openLetter(){
+  document.getElementById('note').innerText = notes[Math.floor(Math.random()*notes.length)];
+  document.getElementById('popup').style.display = 'flex';
+}
+function closeLetter(){
+  document.getElementById('popup').style.display = 'none';
+}
+
+for(let i=0;i<70;i++){
+  const s=document.createElement('div');
+  s.className='snow';
+  s.innerText='❄';
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(Math.random()*5+6)+'s';
+  s.style.fontSize=(Math.random()*10+10)+'px';
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
